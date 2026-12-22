@@ -12,15 +12,15 @@ class LinearRegression:
     return np.dot(x,self.weights) + self.bias
 
   def compute_cost(self,x,y):
-    m = len(y)
-    cost = 0
-    for i in range(m):
-      y_pred = self.predict(x[i])
-      f = (y_pred - y[i])**2
-      cost += f
+     m = len(y)
+     cost = 0
+     for i in range(m):
+       y_pred = self.predict(x[i])
+       f = (y_pred - y[i])**2
+       cost += f
 
-    cost = cost/m
-    return cost
+    
+     return cost/m
 
   def compute_gradients(self,x,y):
     m = len(y)
