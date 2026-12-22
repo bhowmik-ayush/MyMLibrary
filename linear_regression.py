@@ -19,7 +19,7 @@ class LinearRegression:
       f = (y_pred - y[i])**2
       cost += f
 
-     cost = cost/m
+    cost = cost/m
     return cost
 
   def compute_gradients(self,x,y):
