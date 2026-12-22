@@ -34,7 +34,7 @@ class LinearRegression:
     m,n = x.shape
 
     self.weights = np.zeros(n)
-    slef.bias = 0
+    self.bias = 0
     for i in range(iterations):
       dw,db = self.compute_gradients(self,x,y)
       self.weights = self.weights - self.lr*dw
