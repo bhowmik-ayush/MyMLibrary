@@ -36,7 +36,7 @@ class LinearRegression:
     self.weights = np.zeros(n)
     self.bias = 0
     for i in range(self.iterations):
-      dw,db = self.compute_gradients(self,x,y)
+      dw,db = self.compute_gradients(x,y)
       self.weights = self.weights - self.lr*dw
       self.bias = self.bias - self.lr*db
     return self
