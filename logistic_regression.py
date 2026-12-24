@@ -8,9 +8,9 @@ class LogisticRegression:
         self.weights = None
         self.bias = None
 
- def sigmoid(z):
-   g = 1/(1+np.exp(-z))
-   return g
+ def sigmoid(self, z):
+    g = 1 / (1 + np.exp(-z))
+    return g
 
  def predict_probability(self, x):
         z = np.dot(x, self.weights) + self.bias
