@@ -1,19 +1,19 @@
 import numpy as np
 
 class LogisticRegression:
-  
-  def __init__(self, lr=0.001, iterations=10000):
+
+    def __init__(self, lr=0.001, iterations=10000):
         self.lr = lr
         self.iterations = iterations
         self.weights = None
         self.bias = None
 
- def sigmoid(self, z):
-    g = 1 / (1 + np.exp(-z))
-    return g
+    def sigmoid(self, z):
+        g = 1 / (1 + np.exp(-z))
+        return g
 
- def predict_probability(self, x):
-        z = np.dot(x, self.weights) + self.bias
+    def predict_probability(self, X):
+        z = np.dot(X, self.weights) + self.bias
         return self.sigmoid(z)
 
  def predict_class(self,x)
