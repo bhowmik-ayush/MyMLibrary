@@ -31,6 +31,7 @@ class PolynomialRegression:
         return cost
 
   def compute_gradients(self, x, y):
+        y = np.asarray(y).reshape(-1)
         m = len(y)
         x_poly = self.transform(x)
         y_pred = self.predict(x)
