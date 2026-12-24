@@ -18,7 +18,7 @@ class PolynomialRegression:
 
   def predict(self,x):
    x_poly = self.transform(x)
-   return np.dot(self.weights,x_poly) + self.bias
+   return np.dot(self.weights,x_poly.T) + self.bias
 
   
   def compute_cost(self, x, y):
