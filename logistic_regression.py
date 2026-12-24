@@ -1,3 +1,4 @@
+
 import numpy as np
 
 class LogisticRegression:
@@ -12,15 +13,15 @@ class LogisticRegression:
         g = 1 / (1 + np.exp(-z))
         return g
 
-    def predict_probability(self, X):
-        z = np.dot(X, self.weights) + self.bias
+    def predict_probability(self, x):
+        z = np.dot(x, self.weights) + self.bias
         return self.sigmoid(z)
 
- def predict_class(self,x)
-      probability = self.predict_probability(x)
-      return (probability>=0.5).astype(int)
+    def predict(self, x):
+        probability = self.predict_probability(x)
+        return (probability >= 0.5).astype(int)
 
- def compute_cost(self, x, y):
+    def compute_cost(self, x, y):
         m = len(y)
 
         y_pred = self.predict_probability(x)
@@ -32,34 +33,35 @@ class LogisticRegression:
 
         return cost
 
- def compute_gradients(self, x, y):
+    def compute_gradients(self, x, y):
         m = len(y)
 
         y_pred = self.predict_probability(x)
         error = y_pred - y
 
-        dw = (1/m) * np.dot(X.T, error)
+        dw = (1/m) * np.dot(x.T, error)
         db = (1/m) * np.sum(error)
 
         return dw, db
 
- def fit(self, x, y):
+    def fit(self, x, y):
         x = np.asarray(x)
         y = np.asarray(y).reshape(-1)
 
-        m, n = X.shape
+        m, n = x.shape
 
         self.weights = np.zeros(n)
         self.bias = 0.0
 
         for i in range(self.iterations):
 
-            dw, db = self.compute_gradients(X, y)
+            dw, db = self.compute_gradients(x, y)
 
-            self.weights -= self.lr * dw
-            self.bias -= self.lr * db
+            self.weights = self.weights - self.lr * dw
+            self.bias = self.bias - self.lr * db
 
         return self
+
 
 
 
