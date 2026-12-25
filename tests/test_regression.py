@@ -1,8 +1,8 @@
 
 import numpy as np
 
-from regression.linear_regression import LinearRegression
-from regression.polynomial_regression import PolynomialRegression
+from linear_regression import LinearRegression
+from polynomial_regression import PolynomialRegression
 
 
 # Evaluation metrics
